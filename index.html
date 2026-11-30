@@ -1,14 +1,181 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RYVON Gym</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYVON Gym | Train Hard. Stay Strong.</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: #111;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  color: #d4af37;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+}
+
+nav a:hover {
+  color: #d4af37;
+}
+
+.hero {
+  min-height: 530px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #171717, #29200b, #090909);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 75px);
+  color: #d4af37;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #ddd;
+  margin-bottom: 30px;
+}
+
+.btn {
+  background: #d4af37;
+  color: black;
+  padding: 14px 30px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+section {
+  padding: 65px 8%;
+  text-align: center;
+}
+
+section h2 {
+  color: #d4af37;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #171717;
+  padding: 30px 20px;
+  border: 1px solid #383838;
+  border-radius: 12px;
+}
+
+.card h3 {
+  color: #d4af37;
+  margin-bottom: 12px;
+}
+
+footer {
+  background: #111;
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+}
+
+@media(max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 13px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <h1>Welcome to RYVON Gym</h1>
-  <p>Train Hard. Stay Strong.</p>
+<header>
+  <div class="logo">RYVON</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#programs">Programs</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>BUILD YOUR BEST SELF</h1>
+  <p>TRAIN HARD. STAY STRONG. NEVER GIVE UP.</p>
+  <a href="#programs" class="btn">EXPLORE PROGRAMS</a>
+</div>
+
+<section id="about">
+  <h2>WELCOME TO RYVON</h2>
+  <p>Your fitness journey starts here. Build strength, confidence and healthy habits.</p>
+</section>
+
+<section id="programs">
+  <h2>OUR PROGRAMS</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Strength Training</h3>
+      <p>Build strength with guided training.</p>
+    </div>
+    <div class="card">
+      <h3>Cardio Fitness</h3>
+      <p>Improve stamina and fitness.</p>
+    </div>
+    <div class="card">
+      <h3>Personal Training</h3>
+      <p>Get guidance from a trainer.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>CONTACT US</h2>
+  <p>Start your RYVON journey today!</p>
+</section>
+
+<footer>
+  © 2026 RYVON Gym. All Rights Reserved.
+</footer>
 
 </body>
 </html>
