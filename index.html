@@ -139,6 +139,36 @@ footer {
     font-size: 13px;
   }
 }
+  #register {
+  background: #111;
+  padding: 60px 8%;
+}
+
+#register .card {
+  max-width: 450px;
+  margin: auto;
+}
+
+#register input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #d4af37;
+  border-radius: 6px;
+  background: #222;
+  color: white;
+}
+
+#register button {
+  width: 100%;
+  padding: 14px;
+  background: #d4af37;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
 </style>
 </head>
 
@@ -184,7 +214,32 @@ footer {
     </div>
   </div>
 </section>
+<section id="register">
+  <h2>NEW REGISTRATION</h2>
 
+  <div class="card">
+    <input type="text" id="regName" placeholder="Full Name">
+    <input type="email" id="regEmail" placeholder="Email Address">
+    <input type="password" id="regPassword" placeholder="Password">
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+
+    <button onclick="registerUser()">Create Account</button>
+
+    <p id="regMessage"></p>
+  </div>
+</section>
+  <section id="login">
+  <h2>MEMBER LOGIN</h2>
+
+  <div class="card">
+    <input type="email" id="loginEmail" placeholder="Email Address">
+    <input type="password" id="loginPassword" placeholder="Password">
+
+    <button onclick="loginUser()">Login</button>
+
+    <p id="loginMessage"></p>
+  </div>
+</section>
 <section id="contact">
   <h2>CONTACT US</h2>
   <p>Start your RYVON journey today!</p>
@@ -193,6 +248,74 @@ footer {
 <footer>
   © 2026 RYVON Gym. All Rights Reserved.
 </footer>
+<script type="module">
+  import { getApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
+  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
+  const auth = getAuth(getApp());
+
+  window.registerUser = async function() {
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const password = document.getElementById("regPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("regMessage");
+
+    if (!name || !email || !password || !confirm) {
+      message.innerText = "Please fill all fields.";
+      return;
+    }
+
+    if (password !== confirm) {
+      message.innerText = "Passwords do not match.";
+      return;
+    }
+
+    try {
+      const result = await createUserWithEmailAndPassword(
+        auth, email, password
+      );
+
+      await updateProfile(result.user, {
+        displayName: name
+      });
+
+      message.innerText = "Registration successful!";
+    } catch (error) {
+      message.innerText = error.message;
+    }
+  };
+</script>
+  <script type="module">
+  import { getApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword
+  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+  const auth = getAuth(getApp());
+
+  window.loginUser = async function() {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const message = document.getElementById("loginMessage");
+
+    if (!email || !password) {
+      message.innerText = "Please enter email and password.";
+      return;
+    }
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      message.innerText = "Login successful! Welcome to RYVON Gym.";
+    } catch (error) {
+      message.innerText = "Login failed: " + error.message;
+    }
+  };
+</script>
 </body>
 </html>
