@@ -5,7 +5,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RYVON Gym | Train Hard. Stay Strong.</title>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
+  const firebaseConfig = {
+    apiKey: "AIzaSyAYXNX1mgojvXlhkcKkViiFTGr-nUQ9K8k",
+    authDomain: "ryvon-gym.firebaseapp.com",
+    projectId: "ryvon-gym",
+    storageBucket: "ryvon-gym.firebasestorage.app",
+    messagingSenderId: "411939743540",
+    appId: "1:411939743540:web:af7118cd44dded22fee761"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+</script>
 <style>
 * {
   margin: 0;
