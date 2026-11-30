@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYVON Gym | Admin Dashboard</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 25px;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid #d4af37;
+  padding-bottom: 20px;
+}
+
+h1, h2 { color: #d4af37; }
+
+.card {
+  background: #171717;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 22px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.number {
+  font-size: 30px;
+  color: #d4af37;
+  font-weight: bold;
+}
+
+button {
+  background: #d4af37;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  background: #222;
+  color: white;
+  border: 1px solid #d4af37;
+  border-radius: 6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>RYVON ADMIN</h1>
+  <button onclick="logoutAdmin()">LOGOUT</button>
+</header>
+
+<h2>Admin Dashboard</h2>
+<p>Manage your gym members and memberships.</p>
+
+<div class="stats">
+
+  <div class="card">
+    <h3>Total Members</h3>
+    <div class="number" id="totalMembers">0</div>
+  </div>
+
+  <div class="card">
+    <h3>Active Members</h3>
+    <div class="number" id="activeMembers">0</div>
+  </div>
+
+  <div class="card">
+    <h3>Inactive Members</h3>
+    <div class="number" id="inactiveMembers">0</div>
+  </div>
+
+</div>
+
+<div class="card">
+  <h2>Add Member</h2>
+
+  <input id="memberName" placeholder="Member Name">
+  <input id="memberEmail" type="email" placeholder="Member Email">
+
+  <select id="membership">
+    <option value="Active">Active</option>
+    <option value="Inactive">Inactive</option>
+  </select>
+
+  <button onclick="addMember()">ADD MEMBER</button>
+  <p id="message"></p>
+</div>
+
+<div class="card">
+  <h2>Member List</h2>
+  <div id="memberList">No members added yet.</div>
+</div>
+
+</body>
+</html>
