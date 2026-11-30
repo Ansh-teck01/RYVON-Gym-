@@ -308,13 +308,49 @@ footer {
       message.innerText = "Please enter email and password.";
       return;
     }
+try {
+  const result = await signInWithEmailAndPassword(auth, email, password);
 
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      message.innerText = "Login successful! Welcome to RYVON Gym.";
-    } catch (error) {
-      message.innerText = "Login failed: " + error.message;
-    }
+  message.innerText = "Login successful!";
+document.getElementById("register").style.display = "none";
+document.getElementById("login").style.display = "none";
+  document.getElementById("memberDashboard").style.display = "block";
+
+  document.getElementById("memberName").innerText =
+    "Welcome, " + (result.user.displayName || "Member");
+
+  document.getElementById("memberEmail").innerText = result.user.email;
+
+} catch (error) {
+  message.innerText = "Login failed: " + error.message;
+}
+};
+</script>
+  <section id="memberDashboard" style="display:none;">
+  <h2>WELCOME TO RYVON GYM</h2>
+
+  <div class="card">
+    <h3 id="memberName">Member</h3>
+    <p id="memberEmail"></p>
+    <h3>MY DASHBOARD</h3>
+    <p>Welcome! Your fitness journey starts here.</p>
+
+    <button onclick="logoutUser()">Logout</button>
+  </div>
+</section>
+  <script type="module">
+  import { getApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import {
+    getAuth,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+  const auth = getAuth(getApp());
+
+  window.logoutUser = async function() {
+    await signOut(auth);
+    document.getElementById("memberDashboard").style.display = "none";
+    document.getElementById("loginMessage").innerText = "You have logged out.";
   };
 </script>
 </body>
