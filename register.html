@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYVON Gym | Registration</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 30px 15px;
+}
+
+.card {
+  max-width: 450px;
+  margin: 50px auto;
+  padding: 35px 25px;
+  background: #171717;
+  border: 1px solid #d4af37;
+  border-radius: 15px;
+  text-align: center;
+}
+
+h1, h2 {
+  color: #d4af37;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  background: #222;
+  color: white;
+  border: 1px solid #d4af37;
+  border-radius: 6px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #d4af37;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+a {
+  color: #d4af37;
+}
+
+#regMessage {
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>RYVON</h1>
+  <h2>NEW REGISTRATION</h2>
+
+  <input type="text" id="regName" placeholder="Full Name">
+  <input type="email" id="regEmail" placeholder="Email Address">
+  <input type="password" id="regPassword" placeholder="Password">
+  <input type="password" id="confirmPassword" placeholder="Confirm Password">
+
+  <button onclick="registerUser()">CREATE ACCOUNT</button>
+
+  <p id="regMessage"></p>
+
+  <p>Already have an account?</p>
+  <a href="login.html">Member Login</a>
+  <br><br>
+  <a href="index.html">Back to Home</a>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAYXNX1mgojvXlhkcKkViiFTGr-nUQ9K8K",
+  authDomain: "ryvon-gym.firebaseapp.com",
+  projectId: "ryvon-gym",
+  storageBucket: "ryvon-gym.firebasestorage.app",
+  messagingSenderId: "411939743540",
+  appId: "1:411939743540:web:af7118cd44dded22fee761",
+  measurementId: "G-Z3XGPE9W86"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.registerUser = async function() {
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("regMessage");
+
+  if (!name || !email || !password || !confirm) {
+    message.innerText = "Please fill all fields.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.innerText = "Password must be at least 6 characters.";
+    return;
+  }
+
+  if (password !== confirm) {
+    message.innerText = "Passwords do not match.";
+    return;
+  }
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await updateProfile(result.user, {
+      displayName: name
+    });
+
+    message.innerText = "Registration successful!";
+
+  } catch (error) {
+    message.innerText = error.message;
+  }
+};
+</script>
+
+</body>
+</html>
