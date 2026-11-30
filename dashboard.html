@@ -122,25 +122,49 @@ footer {
   © 2026 RYVON Gym. All Rights Reserved.
 </footer>
 
-<script>
-const name = sessionStorage.getItem("ryvonMemberName");
-const email = sessionStorage.getItem("ryvonMemberEmail");
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
-if (!email) {
-  window.location.href = "login.html";
-} else {
-  document.getElementById("memberName").innerText =
-    "Welcome, " + (name || "Member");
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-  document.getElementById("memberEmail").innerText = email;
-}
+const firebaseConfig = {
+  apiKey: "AIzaSyAYXNX1mgojvXlhkcKkViiFTGr-nUQ9K8k",
+  authDomain: "ryvon-gym.firebaseapp.com",
+  projectId: "ryvon-gym",
+  storageBucket: "ryvon-gym.firebasestorage.app",
+  messagingSenderId: "411939743540",
+  appId: "1:411939743540:web:af7118cd44dded22fee761",
+  measurementId: "G-Z3XGPE9W86"
+};
 
-function logoutUser() {
-  sessionStorage.removeItem("ryvonMemberName");
-  sessionStorage.removeItem("ryvonMemberEmail");
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-  window.location.href = "login.html";
-}
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    document.getElementById("memberName").innerText =
+      "Welcome, " + (user.displayName || "Member");
+
+    document.getElementById("memberEmail").innerText =
+      user.email || "";
+  } else {
+    window.location.href = "login.html";
+  }
+});
+
+window.logoutUser = async function() {
+  try {
+    await signOut(auth);
+    window.location.href = "login.html";
+  } catch (error) {
+    alert("Logout failed: " + error.message);
+  }
+};
 </script>
 
 </body>
