@@ -118,12 +118,14 @@ window.loginUser = async function() {
    const result = await signInWithEmailAndPassword(auth, email, password);
 
 alert("LOGIN SUCCESS");
-
+alert("Logged in email: " + result.user.email);
 sessionStorage.setItem("ryvonMemberName", result.user.displayName || "Member");
 sessionStorage.setItem("ryvonMemberEmail", result.user.email);
 
 if (result.user.email.toLowerCase() === "anshsingh2926@gmail.com") {
   alert("Owner Login Successful");
+  document.body.innerHTML = "Redirecting to Admin Dashboard...";
+window.location.href = "https://ansh-teck01.github.io/RYVON-Gym-/admin.html";
   window.location.replace("./admin.html");
 } else {
   alert("Member Login Successful");
