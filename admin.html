@@ -120,6 +120,96 @@ input, select {
   <h2>Member List</h2>
   <div id="memberList">No members added yet.</div>
 </div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAYXNX1mgojvXlhkcKkViiFTGr-nUQ9K8K",
+  authDomain: "ryvon-gym.firebaseapp.com",
+  projectId: "ryvon-gym",
+  storageBucket: "ryvon-gym.firebasestorage.app",
+  messagingSenderId: "411939743540",
+  appId: "1:411939743540:web:af7118cd44dded22fee761",
+  measurementId: "G-Z3XGPE9W86"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.logoutAdmin = async function() {
+  await signOut(auth);
+  window.location.href = "login.html";
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const ADMIN_EMAIL = "anshsingh2926@gmail.com";
+
+  if (user.email !== ADMIN_EMAIL) {
+    alert("Admin only!");
+    window.location.href = "dashboard.html";
+    return;
+  }
+
+  try {
+    const snapshot = await getDocs(
+      collection(db, "gyms", "ryvon", "members")
+    );
+
+    let total = 0;
+    let active = 0;
+    let inactive = 0;
+
+    const list = document.getElementById("memberList");
+    list.innerHTML = "";
+
+    snapshot.forEach((docSnap) => {
+      const member = docSnap.data();
+      total++;
+
+      const status = member.status || "Not Set";
+
+      if (status === "Active") active++;
+      if (status === "Inactive") inactive++;
+
+      list.innerHTML += `
+        <div class="card">
+          <h3>${member.name || "No Name"}</h3>
+          <p>${member.email || "No Email"}</p>
+          <p>Status: ${status}</p>
+        </div>
+      `;
+    });
+
+    document.getElementById("totalMembers").innerText = total;
+    document.getElementById("activeMembers").innerText = active;
+    document.getElementById("inactiveMembers").innerText = inactive;
+
+    if (total === 0) {
+      list.innerText = "No members found.";
+    }
+
+  } catch (error) {
+    document.getElementById("memberList").innerText = error.message;
+  }
+});
+</script>
 </body>
 </html>
