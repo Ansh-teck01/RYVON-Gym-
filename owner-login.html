@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYVON | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 30px 15px;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  max-width: 430px;
+  margin: 60px auto;
+  padding: 35px 25px;
+  background: #171717;
+  border: 1px solid #d4af37;
+  border-radius: 15px;
+  text-align: center;
+}
+
+h1, h2 { color: #d4af37; }
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  background: #222;
+  color: white;
+  border: 1px solid #d4af37;
+  border-radius: 6px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #d4af37;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#ownerMessage { overflow-wrap: anywhere; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>RYVON</h1>
+  <h2>OWNER LOGIN</h2>
+
+  <input type="email" id="ownerEmail" placeholder="Owner Email">
+  <input type="password" id="ownerPassword" placeholder="Password">
+
+  <button onclick="ownerLogin()">OWNER LOGIN</button>
+
+  <p id="ownerMessage"></p>
+  <a href="index.html" style="color:#d4af37">Back to Home</a>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAYXNX1mgojvXlhkcKkViiFTGr-nUQ9K8K",
+  authDomain: "ryvon-gym.firebaseapp.com",
+  projectId: "ryvon-gym",
+  storageBucket: "ryvon-gym.firebasestorage.app",
+  messagingSenderId: "411939743540",
+  appId: "1:411939743540:web:af7118cd44dded22fee761",
+  measurementId: "G-Z3XGPE9W86"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const OWNER_UID = "07fuoSUVu3NrC95HMGtXxwcyjG33";
+
+window.ownerLogin = async function() {
+  const email = document.getElementById("ownerEmail").value.trim();
+  const password = document.getElementById("ownerPassword").value;
+  const message = document.getElementById("ownerMessage");
+
+  if (!email || !password) {
+    message.innerText = "Please enter email and password.";
+    return;
+  }
+
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+
+    if (result.user.uid !== OWNER_UID) {
+      await signOut(auth);
+      message.innerText = "Access denied. Owner account only.";
+      return;
+    }
+
+    window.location.href = "./admin.html";
+
+  } catch (error) {
+    message.innerText = "Login failed: " + error.message;
+  }
+};
+</script>
+
+</body>
+</html>
