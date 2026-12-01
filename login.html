@@ -116,7 +116,7 @@ window.loginUser = async function() {
 
   try {
     const result = await signInWithEmailAndPassword(auth, email, password);
-
+    alert("LOGIN SUCCESS");
     sessionStorage.setItem("ryvonMemberName", result.user.displayName || "Member");
     sessionStorage.setItem("ryvonMemberEmail", result.user.email);
 
