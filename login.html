@@ -92,7 +92,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 const firebaseConfig = {
-apiKey: "AIzaSyAYXNX1mgojvXlhkcKkViiFTGr-nUQ9K8k",
+apiKey: "AIzaSyAYXNX1mgojvXlhkcKkViiFTGr-nUQ9K8K",
   authDomain: "ryvon-gym.firebaseapp.com",
   projectId: "ryvon-gym",
   storageBucket: "ryvon-gym.firebasestorage.app",
@@ -120,4 +120,18 @@ window.loginUser = async function() {
     sessionStorage.setItem("ryvonMemberName", result.user.displayName || "Member");
     sessionStorage.setItem("ryvonMemberEmail", result.user.email);
 
-  ic
+    if (result.user.email.toLowerCase() === "anshsingh2926@gmail.com") {
+      window.location.href = "admin.html";
+    } else {
+      window.location.href = "dashboard.html";
+    }
+
+  } catch (error) {
+    message.innerText = "Login failed: " + error.message;
+  }
+};
+</script>
+
+</body>
+</html>
+  
