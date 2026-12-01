@@ -162,8 +162,7 @@ window.addMember = async function() {
 
   try {
     const memberId = email.toLowerCase();
-console.log("Add Member clicked");
-console.log("Member:", name, email, status);
+
     await setDoc(doc(db, "gyms", "ryvon", "members", memberId), {
       name: name,
       email: email,
