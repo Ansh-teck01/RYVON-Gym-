@@ -128,13 +128,14 @@ import {
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
-
 import {
   getFirestore,
   collection,
-  getDocs
+  getDocs,
+  doc,
+  setDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyAYXNX1mgojvXlhkcKkViiFTGr-nUQ9K8K",
   authDomain: "ryvon-gym.firebaseapp.com",
@@ -148,7 +149,35 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+window.addMember = async function() {
+  const name = document.getElementById("memberName").value.trim();
+  const email = document.getElementById("memberEmail").value.trim();
+  const status = document.getElementById("membership").value;
+  const message = document.getElementById("message");
 
+  if (!name || !email) {
+    message.innerText = "Please enter name and email.";
+    return;
+  }
+
+  try {
+    const memberId = email.toLowerCase();
+
+    await setDoc(doc(db, "gyms", "ryvon", "members", memberId), {
+      name: name,
+      email: email,
+      status: status,
+      createdAt: serverTimestamp()
+    });
+
+    message.innerText = "Member added successfully!";
+    document.getElementById("memberName").value = "";
+    document.getElementById("memberEmail").value = "";
+
+  } catch (error) {
+    message.innerText = "Error: " + error.message;
+  }
+};
 window.logoutAdmin = async function() {
   await signOut(auth);
   window.location.href = "login.html";
