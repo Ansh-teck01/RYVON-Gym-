@@ -115,19 +115,6 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-  apiKey: "AIzaSyAYXNX1mgojvXlhkcKkViiFTGr-nUQ9K8k",
-  authDomain: "ryvon-gym.firebaseapp.com",
-  projectId: "ryvon-gym",
-  storageBucket: "ryvon-gym.firebasestorage.app",
-  messagingSenderId: "411939743540",
-  appId: "1:411939743540:web:af7118cd44dded22fee761",
-  measurementId: "G-Z3XGPE9W86"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
 window.registerUser = async function() {
   const name = document.getElementById("regName").value.trim();
   const email = document.getElementById("regEmail").value.trim();
