@@ -115,20 +115,24 @@ window.loginUser = async function() {
   }
 
   try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
-    alert("LOGIN SUCCESS");
-    sessionStorage.setItem("ryvonMemberName", result.user.displayName || "Member");
-    sessionStorage.setItem("ryvonMemberEmail", result.user.email);
+   const result = await signInWithEmailAndPassword(auth, email, password);
 
-    if (result.user.email.toLowerCase() === "anshsingh2926@gmail.com") {
-      window.location.href = "admin.html";
-    } else {
-      window.location.href = "dashboard.html";
-    }
+alert("LOGIN SUCCESS");
 
-  } catch (error) {
-    message.innerText = "Login failed: " + error.message;
-  }
+sessionStorage.setItem("ryvonMemberName", result.user.displayName || "Member");
+sessionStorage.setItem("ryvonMemberEmail", result.user.email);
+
+if (result.user.email.toLowerCase() === "anshsingh2926@gmail.com") {
+  alert("Owner Login Successful");
+  window.location.replace("./admin.html");
+} else {
+  alert("Member Login Successful");
+  window.location.replace("./dashboard.html");
+}
+
+} catch (error) {
+  message.innerText = "Login failed: " + error.message;
+}
 };
 </script>
 
