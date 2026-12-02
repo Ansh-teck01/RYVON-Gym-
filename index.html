@@ -6,20 +6,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RYVON Gym | Train Hard. Stay Strong.</title>
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+  import { getApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAYXNX1mgojvXlhkcKkViiFTGr-nUQ9K8k",
-    authDomain: "ryvon-gym.firebaseapp.com",
-    projectId: "ryvon-gym",
-    storageBucket: "ryvon-gym.firebasestorage.app",
-    messagingSenderId: "411939743540",
-    appId: "1:411939743540:web:af7118cd44dded22fee761"
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
+  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+  const auth = getAuth(getApp());
+  const db = getFirestore(getApp());
+
+  window.registerUser = async function() {
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const phone = document.getElementById("regPhone").value.trim();
+    const plan = document.getElementById("regPlan").value;
+    const password = document.getElementById("regPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("regMessage");
+
+    if (!name || !email || !phone || !plan || !password || !confirm) {
+      message.innerText = "Please fill all fields.";
+      return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+      message.innerText = "Enter a valid 10-digit mobile number.";
+      return;
+    }
+
+    if (password !== confirm) {
+      message.innerText = "Passwords do not match.";
+      return;
+    }
+
+    try {
+      const result = await createUserWithEmailAndPassword(
+        auth, email, password
+      );
+
+      await updateProfile(result.user, {
+        displayName: name
+      });
+
+      await setDoc(doc(db, "gyms", "ryvon", "members", result.user.uid), {
+        name: name,
+        email: email,
+        phone: phone,
+        membershipPlan: plan,
+        createdAt: serverTimestamp()
+      });
+
+      message.innerText = "Registration successful!";
+    } catch (error) {
+      message.innerText = error.message;
+    }
   };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+</script>
+ 
 </script>
 <style>
 * {
@@ -357,28 +409,30 @@ footer {
 
   </div>
 </section>
-  <section id="programs">
-  <h2>OUR PROGRAMS</h2>
+<section id="trainers">
+  <h2>OUR TRAINERS</h2>
+  <p>MEET OUR FITNESS EXPERTS</p>
 
   <div class="cards">
 
     <div class="card">
-      <h3>STRENGTH TRAINING</h3>
-      <p>Build strength with guided training.</p>
+      <h3>HEAD TRAINER</h3>
+      <p>Experienced fitness trainer to guide your journey.</p>
     </div>
 
     <div class="card">
-      <h3>CARDIO FITNESS</h3>
-      <p>Improve stamina and fitness.</p>
+      <h3>STRENGTH COACH</h3>
+      <p>Guidance for strength and fitness training.</p>
     </div>
 
     <div class="card">
-      <h3>PERSONAL TRAINING</h3>
-      <p>Get guidance from a trainer.</p>
+      <h3>PERSONAL COACH</h3>
+      <p>Personal guidance based on your fitness goals.</p>
     </div>
 
   </div>
 </section>
+  <section id="programs">
   <h2>OUR PROGRAMS</h2>
   <div class="cards">
     <div class="card">
@@ -401,6 +455,19 @@ footer {
   <div class="card">
     <input type="text" id="regName" placeholder="Full Name">
     <input type="email" id="regEmail" placeholder="Email Address">
+    <input
+  type="tel"
+  id="regPhone"
+  placeholder="Mobile Number"
+  maxlength="10"
+>
+    <select id="regPlan">
+  <option value="">Select Membership Plan</option>
+  <option value="1 Month">1 Month - ₹999</option>
+  <option value="3 Months">3 Months - ₹2499</option>
+  <option value="6 Months">6 Months - ₹4499</option>
+  <option value="12 Months">12 Months - ₹7999</option>
+</select>
     <input type="password" id="regPassword" placeholder="Password">
     <input type="password" id="confirmPassword" placeholder="Confirm Password">
 
