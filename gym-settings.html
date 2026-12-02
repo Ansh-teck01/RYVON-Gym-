@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYVON | Gym Settings</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  background: #171717;
+  padding: 25px;
+  border: 1px solid #d4af37;
+  border-radius: 14px;
+}
+
+h1, h2 { color: #d4af37; }
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  background: #222;
+  color: white;
+  border: 1px solid #d4af37;
+  border-radius: 6px;
+}
+
+button {
+  background: #d4af37;
+  color: black;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#logoPreview {
+  max-width: 120px;
+  max-height: 120px;
+  display: block;
+  margin: 15px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>RYVON GYM SETTINGS</h1>
+  <p>Manage your gym profile.</p>
+
+  <h2>Gym Profile</h2>
+
+  <input id="gymName" placeholder="Gym Name">
+
+  <input id="gymAddress" placeholder="Gym Address">
+
+  <input id="gymPhone" type="tel" placeholder="Contact Number">
+
+  <textarea id="gymDescription" placeholder="About Your Gym"></textarea>
+
+  <h2>Gym Logo</h2>
+
+  <input id="gymLogo" type="file" accept="image/*">
+
+  <img id="logoPreview" alt="Gym Logo Preview">
+
+  <button onclick="saveSettings()">SAVE SETTINGS</button>
+
+  <p id="message"></p>
+</div>
+
+<script>
+const fields = [
+  "gymName",
+  "gymAddress",
+  "gymPhone",
+  "gymDescription"
+];
+
+function saveSettings() {
+  const settings = {};
+
+  fields.forEach(id => {
+    settings[id] = document.getElementById(id).value;
+  });
+
+  const logo = document.getElementById("gymLogo").files[0];
+
+  if (logo && logo.size > 500000) {
+    document.getElementById("message").innerText =
+      "Logo must be smaller than 500 KB.";
+    return;
+  }
+
+  const saveData = (logoData) => {
+    settings.logo = logoData || "";
+    localStorage.setItem("ryvonGymSettings", JSON.stringify(settings));
+
+    document.getElementById("message").innerText =
+      "Gym settings saved successfully!";
+  };
+
+  if (logo) {
+    const reader = new FileReader();
+    reader.onload = () => saveData(reader.result);
+    reader.readAsDataURL(logo);
+  } else {
+    const oldData = JSON.parse(
+      localStorage.getItem("ryvonGymSettings") || "{}"
+    );
+    saveData(oldData.logo || "");
+  }
+}
+
+function loadSettings() {
+  const settings = JSON.parse(
+    localStorage.getItem("ryvonGymSettings") || "{}"
+  );
+
+  fields.forEach(id => {
+    document.getElementById(id).value = settings[id] || "";
+  });
+
+  if (settings.logo) {
+    document.getElementById("logoPreview").src = settings.logo;
+  }
+}
+
+document.getElementById("gymLogo").addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (file) {
+    document.getElementById("logoPreview").src =
+      URL.createObjectURL(file);
+  }
+});
+
+loadSettings();
+</script>
+
+</body>
+</html>
