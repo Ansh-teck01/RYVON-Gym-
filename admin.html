@@ -110,31 +110,12 @@ GYM SETTINGS
     <h3>Inactive Members</h3>
     <div class="number" id="inactiveMembers">0</div>
   </div>
-
+<div class="card">
+  <h3>Pending Members</h3>
+  <div class="number" id="pendingMembers">0</div>
+</div>
 </div>
 
-<div class="card">
-  <h2>Add Member</h2>
-
-  <input id="memberName" placeholder="Member Name">
-  <input id="memberEmail" type="email" placeholder="Member Email">
-
-  <select id="membership">
-    <option value="Active">Active</option>
-    <option value="Inactive">Inactive</option>
-  </select>
-<input
-  type="number"
-  id="monthlyFees"
-  placeholder="Monthly Fees (₹)"
-  min="0"
->
-  <button onclick="addMember()">ADD MEMBER</button>
-  <p id="message"></p>
-</div>
-
-<div class="card">
-  <h2>Member List</h2>
   <div id="memberList">No members added yet.</div>
 </div>
 <script type="module">
@@ -144,7 +125,8 @@ import {
   getAuth,
   onAuthStateChanged,
   signOut
-} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-aut
+  h.js";
 import {
   getFirestore,
   collection,
@@ -168,40 +150,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-window.addMember = async function() {
-  const name = document.getElementById("memberName").value.trim();
-  const email = document.getElementById("memberEmail").value.trim();
-  const status = document.getElementById("membership").value;
-  const monthlyFees = Number(document.getElementById("monthlyFees").value);
-  const message = document.getElementById("message");
-  if (monthlyFees <= 0 || isNaN(monthlyFees)) {
-  message.innerText = "Please enter valid monthly fees.";
-  return;
-}
 
-  if (!name || !email) {
-    message.innerText = "Please enter name and email.";
-    return;
-  }
-
-  try {
-    const memberId = email.toLowerCase();
-
-   await setDoc(doc(db, "gyms", "ryvon", "members", memberId), {
-  name: name,
-  email: email,
-  status: status,
-  monthlyFees: monthlyFees,
-  createdAt: serverTimestamp()
-});
-
-message.innerText = "Member added successfully!";
-document.getElementById("memberName").value = "";
-document.getElementById("memberEmail").value = "";
-  } catch (error) {
-    message.innerText = "Error: " + error.message;
-  }
-};
 window.editMember = async function(memberId) {
   const memberRef = doc(db, "gyms", "ryvon", "members", memberId);
 
@@ -275,8 +224,9 @@ onAuthStateChanged(auth, async (user) => {
     );
 
     let total = 0;
-    let active = 0;
-    let inactive = 0;
+let active = 0;
+let inactive = 0;
+let pending = 0;
 
     const list = document.getElementById("memberList");
     list.innerHTML = "";
@@ -284,12 +234,10 @@ onAuthStateChanged(auth, async (user) => {
     snapshot.forEach((docSnap) => {
       const member = docSnap.data();
       total++;
-
       const status = member.status || "Not Set";
-
       if (status === "Active") active++;
       if (status === "Inactive") inactive++;
-
+      if (status === "Pending") pending++;
       list.innerHTML += `
   <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -321,7 +269,7 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("totalMembers").innerText = total;
     document.getElementById("activeMembers").innerText = active;
     document.getElementById("inactiveMembers").innerText = inactive;
-
+    document.getElementById("pendingMembers").innerText = pending;
     if (total === 0) {
       list.innerText = "No members found.";
     }
