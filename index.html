@@ -110,15 +110,28 @@ section h2 {
 }
 
 .card {
-  background: #171717;
-  padding: 30px 20px;
-  border: 1px solid #383838;
-  border-radius: 12px;
+  background: linear-gradient(145deg, #1c1c1c, #080808);
+  padding: 35px 25px;
+  border: 1px solid #3a321b;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #d4af37;
+  box-shadow: 0 10px 30px rgba(212,175,55,0.15);
 }
 
 .card h3 {
   color: #d4af37;
   margin-bottom: 12px;
+}
+
+.card p {
+  color: #bdbdbd;
+  line-height: 1.6;
 }
 
 footer {
