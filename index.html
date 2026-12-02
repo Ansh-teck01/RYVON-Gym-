@@ -338,7 +338,18 @@ footer {
 </head>
 
 <body>
-
+<button id="installApp" style="
+  display:none;
+  background:#d4af37;
+  color:#090909;
+  padding:14px 25px;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+">
+  INSTALL RYVON APP
+</button>
 <header>
   <div class="logo">RYVON</div>
 
@@ -633,8 +644,10 @@ document.getElementById("login").style.display = "none";
     document.getElementById("memberDashboard").style.display = "none";
     document.getElementById("loginMessage").innerText = "You have logged out.";
   };
+
 </script>
-  <script>
+
+<script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
@@ -643,5 +656,40 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
+<script>
+let deferredPrompt;
+
+const installBtn = document.getElementById("installApp");
+
+if (installBtn) {
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+
+    deferredPrompt = event;
+    installBtn.style.display = "block";
+  });
+
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+
+    const result = await deferredPrompt.userChoice;
+
+    console.log("Install result:", result.outcome);
+
+    deferredPrompt = null;
+    installBtn.style.display = "none";
+  });
+
+}
+
+window.addEventListener("appinstalled", () => {
+  console.log("RYVON GYM installed successfully!");
+});
+</script>
+
 </body>
 </html>
