@@ -116,7 +116,6 @@ GYM SETTINGS
 </div>
 </div>
   <div id="memberList">JavaScript Loading...</div>
-</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
@@ -269,7 +268,7 @@ let pending = 0;
       <div>
         <h3>${member.name || "No Name"}</h3>
         <p>${member.email || "No Email"}</p>
-        <p>Status: ${status}</p>]
+        <p>Status: ${status}</p> 
         ${status === "Pending" ? `
   <button onclick="approveMember('${docSnap.id}')">APPROVE</button>
   <button onclick="rejectMember('${docSnap.id}')">REJECT</button>
