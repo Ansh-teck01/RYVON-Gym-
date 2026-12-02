@@ -297,6 +297,8 @@ onAuthStateChanged(auth, async (user) => {
         <h3>${member.name || "No Name"}</h3>
         <p>${member.email || "No Email"}</p>
         <p>Status: ${status}</p>
+        <p>Mobile: ${member.phone || "Not Available"}</p>
+<p>Membership Plan: ${member.membershipPlan || "Not Selected"}</p>
         <p>Monthly Fees: ₹${member.monthlyFees || 0}</p>
       </div>
 
