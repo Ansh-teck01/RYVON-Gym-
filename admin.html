@@ -304,10 +304,12 @@ let pending = 0;
       list.innerText = "No members found.";
     }
 
-  } catch (error) {
-    document.getElementById("memberList").innerText = error.message;
-  }
-});
+ } catch (error) {
+  console.error("FIRESTORE ERROR:", error);
+
+  document.getElementById("memberList").innerText =
+    "ERROR: " + error.code + " - " + error.message;
+}
 </script>
 </body>
 </html>
