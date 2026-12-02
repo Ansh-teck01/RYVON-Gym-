@@ -150,7 +150,33 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+window.approveMember = async function(memberId) {
+  try {
+    await updateDoc(
+      doc(db, "gyms", "ryvon", "members", memberId),
+      { status: "Active" }
+    );
+    alert("Member approved!");
+    location.reload();
+  } catch (error) {
+    alert("Approval failed: " + error.message);
+  }
+};
 
+window.rejectMember = async function(memberId) {
+  if (!confirm("Are you sure you want to reject this member?")) return;
+
+  try {
+    await updateDoc(
+      doc(db, "gyms", "ryvon", "members", memberId),
+      { status: "Rejected" }
+    );
+    alert("Member rejected!");
+    location.reload();
+  } catch (error) {
+    alert("Rejection failed: " + error.message);
+  }
+};
 window.editMember = async function(memberId) {
   const memberRef = doc(db, "gyms", "ryvon", "members", memberId);
 
@@ -244,7 +270,11 @@ let pending = 0;
       <div>
         <h3>${member.name || "No Name"}</h3>
         <p>${member.email || "No Email"}</p>
-        <p>Status: ${status}</p>
+        <p>Status: ${status}</p>]
+        ${status === "Pending" ? `
+  <button onclick="approveMember('${docSnap.id}')">APPROVE</button>
+  <button onclick="rejectMember('${docSnap.id}')">REJECT</button>
+` : ""}
         <p>Mobile: ${member.phone || "Not Available"}</p>
 <p>Membership Plan: ${member.membershipPlan || "Not Selected"}</p>
         <p>Monthly Fees: ₹${member.monthlyFees || 0}</p>
