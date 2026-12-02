@@ -22,23 +22,32 @@ if ("serviceWorker" in navigator) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RYVON Gym | Train Hard. Stay Strong.</title>
 <script type="module">
-  import { getApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
-  import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    updateProfile
-  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import {
+  getAuth,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-  import {
-    getFirestore,
-    doc,
-    setDoc,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+const auth = getAuth(getApp());
 
-  const auth = getAuth(getApp());
-  const db = getFirestore(getApp());
+window.logoutUser = async function() {
+  try {
+    await signOut(auth);
+
+    document.getElementById("memberDashboard").style.display = "none";
+
+    document.getElementById("login").style.display = "block";
+    document.getElementById("register").style.display = "block";
+
+    document.getElementById("loginMessage").innerText =
+      "You have logged out.";
+
+  } catch (error) {
+    console.error(error);
+  }
+};
+</script>
 
   window.registerUser = async function() {
     const name = document.getElementById("regName").value.trim();
@@ -320,23 +329,28 @@ footer {
   transform: translateY(-8px);
   box-shadow: 0 12px 30px rgba(212,175,55,0.2);
 }
-</style>
-  <link rel="manifest" href="./manifest.json">
+  </style>
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#d4af37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RYVON">
+
 </head>
 
 <body>
 
 <header>
   <div class="logo">RYVON</div>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#programs">Programs</a>
     <a href="#contact">Contact</a>
   </nav>
+
   <a href="register.html" class="btn">New Registration</a>
-<a href="login.html" class="btn">Member Login</a>
+  <a href="login.html" class="btn">Member Login</a>
   <a href="owner-login.html" class="btn">OWNER LOGIN</a>
 </header>
 
@@ -619,6 +633,15 @@ document.getElementById("login").style.display = "none";
     document.getElementById("memberDashboard").style.display = "none";
     document.getElementById("loginMessage").innerText = "You have logged out.";
   };
+</script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("RYVON service worker registered"))
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
 </script>
 </body>
 </html>
