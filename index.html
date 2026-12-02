@@ -169,6 +169,53 @@ footer {
   font-weight: bold;
   cursor: pointer;
 }
+  /* RYVON HERO PHOTO GALLERY */
+
+.ryvon-hero {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 30px;
+  text-align: left;
+  padding: 65px 6%;
+  overflow: hidden;
+}
+
+.hero-content h1 {
+  color: #d4af37;
+  font-size: clamp(30px, 4vw, 55px);
+}
+
+.hero-gallery {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 12px 5px 20px;
+  scroll-snap-type: x mandatory;
+}
+
+.hero-gallery img {
+  width: 180px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid #d4af37;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+@media(max-width: 700px) {
+  .ryvon-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 45px 5%;
+  }
+
+  .hero-gallery img {
+    width: 155px;
+    height: 220px;
+  }
+}
 </style>
 </head>
 
@@ -187,10 +234,23 @@ footer {
   <a href="owner-login.html" class="btn">OWNER LOGIN</a>
 </header>
 
-<div class="hero" id="home">
-  <h1>BUILD YOUR BEST SELF</h1>
-  <p>TRAIN HARD. STAY STRONG. NEVER GIVE UP.</p>
-  <a href="#programs" class="btn">EXPLORE PROGRAMS</a>
+<div class="hero ryvon-hero" id="home">
+
+  <div class="hero-content">
+    <h1>BUILD YOUR BEST SELF</h1>
+    <p>TRAIN HARD. STAY STRONG. NEVER GIVE UP.</p>
+    <a href="#programs" class="btn">EXPLORE PROGRAMS</a>
+  </div>
+
+  <div class="hero-gallery">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500" alt="Gym Interior">
+    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500" alt="Weight Training">
+    <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=500" alt="Gym Workout">
+    <img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=500" alt="Fitness Training">
+    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500" alt="Strength Training">
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99d2b8d?w=500" alt="Gym Fitness">
+  </div>
+
 </div>
 
 <section id="about">
