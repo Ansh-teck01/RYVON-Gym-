@@ -102,7 +102,8 @@ footer {
 
     <div class="card">
       <h3>MY PROFILE</h3>
-      <p>View your member information.</p>
+      <p id="profilePhone">Mobile: Loading...</p>
+<p id="profileEmail">Email: Loading...</p>
     </div>
 
     <div class="card">
@@ -112,7 +113,8 @@ footer {
 
     <div class="card">
       <h3>MEMBERSHIP</h3>
-      <p>Membership details will appear here.</p>
+      <p id="memberPlan">Plan: Loading...</p>
+<p id="memberSince">Member Since: Loading...</p>
     </div>
 
   </div>
@@ -121,8 +123,6 @@ footer {
 <footer>
   © 2026 RYVON Gym. All Rights Reserved.
 </footer>
-
-</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
@@ -144,27 +144,56 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-onAuthStateChanged(auth, (user) => {
+const db = getFirestore(app);
+onAuthStateChanged(auth, async (user) => {
   if (user) {
     document.getElementById("memberName").innerText =
       "Welcome, " + (user.displayName || "Member");
 
     document.getElementById("memberEmail").innerText =
       user.email || "";
+
+    try {
+      const memberRef = doc(
+        db, "gyms", "ryvon", "members", user.uid
+      );
+
+      const memberSnap = await getDoc(memberRef);
+
+      if (memberSnap.exists()) {
+        const member = memberSnap.data();
+
+        document.getElementById("profilePhone").innerText =
+          "Mobile: " + (member.phone || "Not Available");
+
+        document.getElementById("profileEmail").innerText =
+          "Email: " + (member.email || user.email);
+
+        document.getElementById("memberPlan").innerText =
+          "Plan: " + (member.membershipPlan || "Not Selected");
+
+        document.getElementById("memberSince").innerText =
+          "Member Since: " +
+          (member.createdAt?.toDate
+            ? member.createdAt.toDate().toLocaleDateString("en-IN")
+            : "Not Available");
+      } else {
+        console.log("Member profile not found.");
+      }
+    } catch (error) {
+      console.error("Profile error:", error);
+    }
+
   } else {
     window.location.href = "login.html";
   }
 });
-
-window.logoutUser = async function() {
-  try {
-    await signOut(auth);
-    window.location.href = "login.html";
-  } catch (error) {
-    alert("Logout failed: " + error.message);
-  }
-};
 </script>
 
 </body>
