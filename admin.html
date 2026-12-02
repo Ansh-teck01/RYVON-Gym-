@@ -188,11 +188,59 @@ document.getElementById("memberEmail").value = "";
     message.innerText = "Error: " + error.message;
   }
 };
+window.editMember = async function(memberId) {
+  const memberRef = doc(db, "gyms", "ryvon", "members", memberId);
+
+  const name = prompt("Enter new member name:");
+  if (name === null || !name.trim()) return;
+
+  const status = prompt("Enter Active or Inactive:");
+  if (status === null) return;
+
+  if (!["Active", "Inactive"].includes(status)) {
+    alert("Please enter Active or Inactive.");
+    return;
+  }
+
+  const fees = prompt("Enter monthly fees:");
+  if (fees === null) return;
+
+  const monthlyFees = Number(fees);
+  if (!Number.isFinite(monthlyFees) || monthlyFees <= 0) {
+    alert("Invalid fees.");
+    return;
+  }
+
+  try {
+    await updateDoc(memberRef, {
+      name: name.trim(),
+      status: status,
+      monthlyFees: monthlyFees
+    });
+
+    alert("Member updated successfully!");
+    location.reload();
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+window.deleteMember = async function(memberId) {
+  if (!confirm("Are you sure you want to delete this member profile?")) return;
+
+  try {
+    await deleteDoc(doc(db, "gyms", "ryvon", "members", memberId));
+    alert("Member profile deleted!");
+    location.reload();
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
 window.logoutAdmin = async function() {
   await signOut(auth);
   window.location.href = "login.html";
 };
-
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.location.href = "login.html";
@@ -229,13 +277,25 @@ onAuthStateChanged(auth, async (user) => {
       if (status === "Inactive") inactive++;
 
       list.innerHTML += `
-        <div class="card">
-          <h3>${member.name || "No Name"}</h3>
-          <p>${member.email || "No Email"}</p>
-          <p>Status: ${status}</p>
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h3>${member.name || "No Name"}</h3>
+        <p>${member.email || "No Email"}</p>
+        <p>Status: ${status}</p>
+        <p>Monthly Fees: ₹${member.monthlyFees || 0}</p>
+      </div>
+
+      <details>
+        <summary style="cursor:pointer; font-size:25px;">⋮</summary>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button onclick="editMember('${docSnap.id}')">EDIT</button>
+          <button onclick="deleteMember('${docSnap.id}')">DELETE</button>
         </div>
-      `;
-    });
+      </details>
+    </div>
+  </div>
+`;
 
     document.getElementById("totalMembers").innerText = total;
     document.getElementById("activeMembers").innerText = active;
