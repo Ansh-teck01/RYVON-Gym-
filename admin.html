@@ -146,6 +146,7 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+document.getElementById("memberList").innerText = "JavaScript Started!";
 const auth = getAuth(app);
 const db = getFirestore(app);
 window.approveMember = async function(memberId) {
