@@ -300,6 +300,11 @@ onAuthStateChanged(auth, async (user) => {
         <p>Mobile: ${member.phone || "Not Available"}</p>
 <p>Membership Plan: ${member.membershipPlan || "Not Selected"}</p>
         <p>Monthly Fees: ₹${member.monthlyFees || 0}</p>
+        <p>Member Since: ${
+  member.createdAt?.toDate
+    ? member.createdAt.toDate().toLocaleDateString("en-IN")
+    : "Not Available"
+}</p>
       </div>
 
       <details>
